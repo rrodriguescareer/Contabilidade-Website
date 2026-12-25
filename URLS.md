@@ -10,12 +10,19 @@ Os links do site usam pastas, sem extensão de ficheiro:
 - Privacidade: `/privacidade/`
 - Termos e Condições: `/termos/`
 
-Cada pasta contém o respetivo `index.html`, servido automaticamente pelo alojamento. O nome do ficheiro não aparece na navegação normal. Os caminhos relativos permitem publicar tanto na raiz de um domínio como numa subpasta de GitHub Pages.
+Cada pasta contém o respetivo `index.html`, servido automaticamente.
 
-Os antigos `contacto.html`, `tecnologia.html` e restantes ficheiros de página foram mantidos apenas como encaminhadores para não quebrar links guardados. O JavaScript preserva os parâmetros e a âncora. Sem JavaScript, o encaminhamento por meta refresh leva à página base, sem preservar esses parâmetros.
+## Onde corre
 
-Pedidos diretos a `index.html` também são encaminhados para o endereço da pasta pelo script `assets/clean-url.js`.
+No servidor próprio (Coolify, projeto **RR Contabilidade**). Um push para `main` publica. O `Dockerfile` leva para a imagem só as páginas e os `assets`; uma página nova precisa da sua linha `COPY`.
 
-Para garantir que um endereço antigo nem sequer apresenta `.html` durante o carregamento, o alojamento deve fazer um redirecionamento HTTP antes de enviar a página. Esse comportamento depende da plataforma: o GitHub Pages não disponibiliza regras de redirecionamento HTTP personalizadas. A navegação por links do site já utiliza sempre os endereços sem extensão.
+As regras estão em `servidor/nginx.conf`:
+
+- o endereço oficial é `www.rr-contabilidade.com`; sem `www`, encaminha para lá;
+- os endereços antigos (`contacto.html`, `contacto/index.html`…) encaminham logo para a pasta, com os parâmetros;
+- as páginas confirmam-se sempre; os `assets` com `?v=` ficam 30 dias no browser, por isso ao mudar um CSS, script ou imagem é preciso subir o número do `?v=` nas páginas;
+- a Content Security Policy lista os serviços de fora (Google Fonts, avisos do portal IRS, Calendly, Formspree). Um serviço novo tem de ser acrescentado lá.
+
+Os `.html` da raiz e `assets/clean-url.js` fazem o mesmo encaminhamento quando o site é aberto noutro alojamento.
 
 Para testar localmente, inicie `python3 -m http.server 8000` na raiz do repositório e abra as rotas acima. Abrir os HTML diretamente por `file://` não reproduz o funcionamento do alojamento.

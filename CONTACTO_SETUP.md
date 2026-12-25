@@ -29,9 +29,9 @@ Enquanto `bookingUrl` estiver vazio, o modal informa que a agenda ainda não est
 
 ## Antes de colocar em produção
 
-- Confirme em que plataforma o site está alojado. Fazer push para o GitHub só atualiza o site se o alojamento estiver ligado à branch `main` e publicar automaticamente; caso contrário, publique os ficheiros no alojamento.
+- Um push para `main` publica o site no Coolify.
 - Atualize a política de privacidade com os serviços efetivamente usados, finalidades, destinatários, conservação e eventuais transferências de dados. Reveja as condições e opções de privacidade/cookies dos fornecedores para o seu caso.
-- Se o alojamento tiver Content Security Policy, permita `https://formspree.io` em `connect-src` e `https://calendly.com` em `frame-src`, preservando as restantes regras necessárias.
+- A Content Security Policy (`servidor/nginx.conf`) já permite o Formspree e o Calendly.
 - Os testes locais cobrem o modal e os estados de envio com respostas simuladas. A entrega de email e a marcação real só podem ser confirmadas depois de configurar as contas e os endereços reais.
 
 ## Configuração atual
